@@ -1004,11 +1004,11 @@
             <button type="button" role="tab" id="tc-t2" aria-selected="false" aria-controls="tc-bazaar" tabindex="-1">Bazaar</button>
             <button type="button" role="tab" id="tc-t3" aria-selected="false" aria-controls="tc-uttara" tabindex="-1">Uttara</button>
             <button type="button" role="tab" id="tc-t4" aria-selected="false" aria-controls="tc-mirpur" tabindex="-1">Mirpur</button>
-            <button type="button" role="tab" id="tc-t5" aria-selected="false" aria-controls="tc-mohammadpur" tabindex="-1">Mohammadpur</button>
+            <button type="button" role="tab" id="tc-t5" data-ms="9000" aria-selected="false" aria-controls="tc-mohammadpur" tabindex="-1">Mohammadpur</button>
             <button type="button" role="tab" id="tc-t6" aria-selected="false" aria-controls="tc-gulshan" tabindex="-1">Gulshan</button>
             <button type="button" role="tab" id="tc-t7" aria-selected="false" aria-controls="tc-brac" tabindex="-1">Badda</button>
             <button type="button" role="tab" id="tc-t8" aria-selected="false" aria-controls="tc-progoti" tabindex="-1">Progoti Soroni</button>
-            <button type="button" role="tab" id="tc-t9" aria-selected="false" aria-controls="tc-300feet" tabindex="-1">300 Feet</button>
+            <button type="button" role="tab" id="tc-t9" data-ms="8000" aria-selected="false" aria-controls="tc-300feet" tabindex="-1">300 Feet</button>
           </div>
           <div class="tabstack">
             <div class="shot tabpanel" id="tc-village" role="tabpanel" aria-labelledby="tc-t1">
@@ -1020,16 +1020,16 @@
               <p class="roles-note"><span>★</span> Level 2: the local bazaar, with stalls along the road.</p>
             </div>
             <div class="shot tabpanel" id="tc-uttara" role="tabpanel" aria-labelledby="tc-t3" data-off inert>
-              <video class="clip" poster="images/tesla-chaalai/uttara.webp" src="images/tesla-chaalai/uttara.mp4" aria-label="The rickshaw driving past buses in Uttara" width="960" height="540" muted loop playsinline preload="none"></video>
-              <p class="roles-note"><span>★</span> Level 3: Uttara, sharing the road with city buses.</p>
+              <video class="clip" poster="images/tesla-chaalai/uttara.webp" src="images/tesla-chaalai/uttara.mp4" aria-label="The rickshaw jumping over a protest march that blocks the road in Uttara" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 3: Uttara. A protest blocks the road, so the rickshaw jumps over it.</p>
             </div>
             <div class="shot tabpanel" id="tc-mirpur" role="tabpanel" aria-labelledby="tc-t4" data-off inert>
               <video class="clip" poster="images/tesla-chaalai/mirpur.webp" src="images/tesla-chaalai/mirpur.mp4" aria-label="The rickshaw driving in Mirpur beside the metro line" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 4: Mirpur, under the metro line at Shewrapara.</p>
             </div>
             <div class="shot tabpanel" id="tc-mohammadpur" role="tabpanel" aria-labelledby="tc-t5" data-off inert>
-              <video class="clip" poster="images/tesla-chaalai/mohammadpur.webp" src="images/tesla-chaalai/mohammadpur.mp4" aria-label="The rickshaw charging its battery at a roadside charging point in Mohammadpur" width="960" height="540" muted loop playsinline preload="none"></video>
-              <p class="roles-note"><span>★</span> Level 5: Mohammadpur, with a stop to charge the battery.</p>
+              <video class="clip" poster="images/tesla-chaalai/mohammadpur.webp" src="images/tesla-chaalai/mohammadpur.mp4" aria-label="Muggers on a motorbike stopping the rickshaw in Mohammadpur and taking cash, then the driver getting it back" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 5: Mohammadpur. Muggers take half your cash. Hit their bike to get it back.</p>
             </div>
             <div class="shot tabpanel" id="tc-gulshan" role="tabpanel" aria-labelledby="tc-t6" data-off inert>
               <video class="clip" poster="images/tesla-chaalai/gulshan.webp" src="images/tesla-chaalai/gulshan.mp4" aria-label="The rickshaw driving through Gulshan, with the driver joking that he has no license" width="960" height="540" muted loop playsinline preload="none"></video>
@@ -1044,8 +1044,8 @@
               <p class="roles-note"><span>★</span> Level 8: roadwork on Progoti Soroni.</p>
             </div>
             <div class="shot tabpanel" id="tc-300feet" role="tabpanel" aria-labelledby="tc-t9" data-off inert>
-              <video class="clip" poster="images/tesla-chaalai/300feet.webp" src="images/tesla-chaalai/300feet.mp4" aria-label="The rickshaw flying above the 300 Feet expressway" width="960" height="540" muted loop playsinline preload="none"></video>
-              <p class="roles-note"><span>★</span> Level 9: 300 Feet, the only level where the rickshaw can fly.</p>
+              <video class="clip" poster="images/tesla-chaalai/300feet.webp" src="images/tesla-chaalai/300feet.mp4" aria-label="The rickshaw driving under the July 36 Expressway sign, then flying above the road" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 9: 300 Feet and the July 36 Expressway, the only level where the rickshaw can fly.</p>
             </div>
           </div>
         </div>
@@ -1756,8 +1756,12 @@
     };
     const sync = () => {
       const run = visible && !paused && !stopped && !document.hidden;
-      if (run && !timer) timer = setInterval(step, +bar.dataset.interval || 4500);
-      else if (!run && timer) { clearInterval(timer); timer = null; }
+      // a tab can set its own time (data-ms), so longer clips play to the end
+      if (run && !timer) {
+        const cur = tabs.find(b => b.getAttribute('aria-selected') === 'true');
+        timer = setTimeout(() => { timer = null; step(); sync(); }, +cur.dataset.ms || +bar.dataset.interval || 4500);
+      }
+      else if (!run && timer) { clearTimeout(timer); timer = null; }
     };
     const stopAuto = () => { stopped = true; sync(); };
     if (!stopped && 'IntersectionObserver' in window) {
