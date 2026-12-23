@@ -1066,6 +1066,52 @@
 
       <article class="project flip reveal">
         <div class="window spot">
+          <div class="window-bar"><i></i><i></i><i></i><span>tesla_chaalai.py</span></div>
+          <div class="tabbar" role="tablist" aria-label="Tesla Chaalai views">
+            <button type="button" role="tab" id="tc-t1" aria-selected="true" aria-controls="tc-gulshan">Gulshan</button>
+            <button type="button" role="tab" id="tc-t2" aria-selected="false" aria-controls="tc-brac" tabindex="-1">Badda</button>
+            <button type="button" role="tab" id="tc-t3" aria-selected="false" aria-controls="tc-village" tabindex="-1">Village</button>
+          </div>
+          <div class="tabstack">
+            <div class="shot tabpanel" id="tc-gulshan" role="tabpanel" aria-labelledby="tc-t1">
+              <img src="images/tesla-chaalai/gulshan.webp" alt="The rickshaw waiting at the Gulshan-2 Circle stop line while a traffic police officer directs cars" width="1280" height="720" loading="lazy">
+              <p class="roles-note"><span>★</span> Waiting at the Gulshan-2 signal. Cross the line on red and the police give chase.</p>
+            </div>
+            <div class="shot tabpanel" id="tc-brac" role="tabpanel" aria-labelledby="tc-t2" data-off inert>
+              <img src="images/tesla-chaalai/brac.webp" alt="A student outside the BRAC University gate asking the rickshaw driver for half fare" width="1280" height="720" loading="lazy">
+              <p class="roles-note"><span>★</span> Picking up a student at the BRAC University gate, who wants half fare.</p>
+            </div>
+            <div class="shot tabpanel" id="tc-village" role="tabpanel" aria-labelledby="tc-t3" data-off inert>
+              <img src="images/tesla-chaalai/village.webp" alt="The rickshaw picking up a passenger on a village road beside a pond with ducks" width="1280" height="720" loading="lazy">
+              <p class="roles-note"><span>★</span> Level 1, a village road with speed breakers, a pond and waiting passengers.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="p-label">Computer Graphics · CSE423 lab project</p>
+          <h3>Tesla Chaalai: A Battery Rickshaw vs. Dhaka Traffic</h3>
+          <p class="desc">A 3D driving game with nine levels based on Dhaka roads, from a village road to 300 Feet. Built in Python using basic OpenGL functions, without lighting, textures or blending. A browser version was added after submission.</p>
+          <ul class="features" data-stagger>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Group of three. Traffic, signals, police and pedestrians all react to how you drive, and the battery runs down, so you have to stop and charge</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Every vehicle, building and person is drawn with the basic OpenGL, GLU and GLUT functions from our lab template, plus the depth test</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>The browser version runs the same Python game file unchanged through Pyodide and WebGL, with sound and touch controls</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>PyOpenGL</span><span>GLUT</span><span>Pyodide</span><span>WebGL</span><span>CSE423</span></div>
+          <div class="p-links">
+            <a class="btn btn-primary" href="https://tesla-chaalai.vercel.app" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Play in browser
+            </a>
+            <a class="btn btn-outline" href="https://github.com/arnob-shuvo/CSE423-Tesla_Chaalai" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.18 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg>
+              Source code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>bridgenet_campus.pkt</span></div>
           <div class="tabbar" role="tablist" aria-label="BridgeNet views">
             <button type="button" role="tab" id="bn-t1" aria-selected="true" aria-controls="bn-topo">Topology</button>
@@ -1133,7 +1179,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project flip reveal">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>smart_bin.flow</span></div>
           <div class="tabbar" role="tablist" aria-label="Smart Waste Segregator views">
@@ -1212,7 +1258,7 @@
         </div>
       </article>
 
-      <article class="project flip reveal">
+      <article class="project reveal">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>bashpo.store</span></div>
           <div class="tabbar" role="tablist" aria-label="Bashpo views">
@@ -1286,7 +1332,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project flip reveal">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>model_comparison.ipynb</span></div>
           <div class="tabbar" role="tablist" aria-label="Delivery prediction views">
