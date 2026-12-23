@@ -294,7 +294,7 @@
     .tabbar button:hover { color: #fff; }
     .tabbar button[aria-selected="true"] { background: rgba(var(--a1),0.2); border-color: rgba(var(--a1),0.55); color: #fff; }
     .shot { padding: 1.1rem 1.2rem 1.3rem; position: relative; }
-    .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+    .shot img, .shot .clip { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
     .binviz svg { width: 100%; height: auto; display: block; }
     .binviz .bl { font-family: var(--mono); font-size: 10px; fill: #C7CCE0; text-anchor: middle; letter-spacing: .04em; }
     .binviz .bl.g { fill: #28C840; } .binviz .bl.a { fill: #FEBC2E; } .binviz .bl.s { fill: var(--dim); font-size: 9px; } .binviz .bl.l { fill: #7C83FF; }
@@ -999,7 +999,7 @@
       <article class="project reveal">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>tesla_chaalai.py</span></div>
-          <div class="tabbar" role="tablist" aria-label="Tesla Chaalai levels" style="flex-wrap: wrap">
+          <div class="tabbar" role="tablist" aria-label="Tesla Chaalai levels" data-interval="6000" style="flex-wrap: wrap">
             <button type="button" role="tab" id="tc-t1" aria-selected="true" aria-controls="tc-village">Village</button>
             <button type="button" role="tab" id="tc-t2" aria-selected="false" aria-controls="tc-bazaar" tabindex="-1">Bazaar</button>
             <button type="button" role="tab" id="tc-t3" aria-selected="false" aria-controls="tc-uttara" tabindex="-1">Uttara</button>
@@ -1012,39 +1012,39 @@
           </div>
           <div class="tabstack">
             <div class="shot tabpanel" id="tc-village" role="tabpanel" aria-labelledby="tc-t1">
-              <img src="images/tesla-chaalai/village.webp" alt="The rickshaw picking up a passenger on a village road beside a pond with ducks" width="1280" height="720" loading="lazy">
-              <p class="roles-note"><span>★</span> Level 1: a village road with speed breakers, a pond and waiting passengers.</p>
+              <video class="clip" poster="images/tesla-chaalai/village.webp" src="images/tesla-chaalai/village.mp4" aria-label="The rickshaw driving along a village road and picking up a passenger" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 1: a village road with speed breakers and waiting passengers.</p>
             </div>
             <div class="shot tabpanel" id="tc-bazaar" role="tabpanel" aria-labelledby="tc-t2" data-off inert>
-              <img src="images/tesla-chaalai/bazaar.webp" alt="The rickshaw at a crossing beside vegetable stalls in the local bazaar" width="1280" height="720" loading="lazy">
+              <video class="clip" poster="images/tesla-chaalai/bazaar.webp" src="images/tesla-chaalai/bazaar.mp4" aria-label="The rickshaw driving through the local bazaar" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 2: the local bazaar, with stalls along the road.</p>
             </div>
             <div class="shot tabpanel" id="tc-uttara" role="tabpanel" aria-labelledby="tc-t3" data-off inert>
-              <img src="images/tesla-chaalai/uttara.webp" alt="The rickshaw behind a truck in Uttara with a police car in the next lane" width="1280" height="720" loading="lazy">
-              <p class="roles-note"><span>★</span> Level 3: Uttara. Hit a truck and the game is over.</p>
+              <video class="clip" poster="images/tesla-chaalai/uttara.webp" src="images/tesla-chaalai/uttara.mp4" aria-label="The rickshaw driving past buses in Uttara" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 3: Uttara, sharing the road with city buses.</p>
             </div>
             <div class="shot tabpanel" id="tc-mirpur" role="tabpanel" aria-labelledby="tc-t4" data-off inert>
-              <img src="images/tesla-chaalai/mirpur.webp" alt="The rickshaw picking up a passenger in Mirpur near the Shewrapara metro station" width="1280" height="720" loading="lazy">
+              <video class="clip" poster="images/tesla-chaalai/mirpur.webp" src="images/tesla-chaalai/mirpur.mp4" aria-label="The rickshaw driving in Mirpur beside the metro line" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 4: Mirpur, under the metro line at Shewrapara.</p>
             </div>
             <div class="shot tabpanel" id="tc-mohammadpur" role="tabpanel" aria-labelledby="tc-t5" data-off inert>
-              <img src="images/tesla-chaalai/mohammadpur.webp" alt="Muggers stopping the rickshaw in Mohammadpur and demanding money" width="1280" height="720" loading="lazy">
-              <p class="roles-note"><span>★</span> Level 5: Mohammadpur, where muggers stop you and take your cash.</p>
+              <video class="clip" poster="images/tesla-chaalai/mohammadpur.webp" src="images/tesla-chaalai/mohammadpur.mp4" aria-label="The rickshaw charging its battery at a roadside charging point in Mohammadpur" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 5: Mohammadpur, with a stop to charge the battery.</p>
             </div>
             <div class="shot tabpanel" id="tc-gulshan" role="tabpanel" aria-labelledby="tc-t6" data-off inert>
-              <img src="images/tesla-chaalai/gulshan.webp" alt="The rickshaw waiting at the Gulshan-2 Circle stop line while a traffic police officer directs cars" width="1280" height="720" loading="lazy">
-              <p class="roles-note"><span>★</span> Level 6: the Gulshan-2 signal. Cross the line on red and the police give chase.</p>
+              <video class="clip" poster="images/tesla-chaalai/gulshan.webp" src="images/tesla-chaalai/gulshan.mp4" aria-label="The rickshaw driving through Gulshan, with the driver joking that he has no license" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Level 6: Gulshan. Cross the line on red and the police give chase.</p>
             </div>
             <div class="shot tabpanel" id="tc-brac" role="tabpanel" aria-labelledby="tc-t7" data-off inert>
-              <img src="images/tesla-chaalai/brac.webp" alt="A student outside the BRAC University gate asking the rickshaw driver for half fare" width="1280" height="720" loading="lazy">
+              <video class="clip" poster="images/tesla-chaalai/brac.webp" src="images/tesla-chaalai/brac.mp4" aria-label="A student outside the BRAC University gate asking the rickshaw driver for half fare" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 7: Badda. A student at the BRAC University gate wants half fare.</p>
             </div>
             <div class="shot tabpanel" id="tc-progoti" role="tabpanel" aria-labelledby="tc-t8" data-off inert>
-              <img src="images/tesla-chaalai/progoti.webp" alt="The rickshaw beside a roadwork barrier and traffic cones on Progoti Soroni" width="1280" height="720" loading="lazy">
+              <video class="clip" poster="images/tesla-chaalai/progoti.webp" src="images/tesla-chaalai/progoti.mp4" aria-label="The rickshaw beside a roadwork barrier and traffic cones on Progoti Soroni" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 8: roadwork on Progoti Soroni.</p>
             </div>
             <div class="shot tabpanel" id="tc-300feet" role="tabpanel" aria-labelledby="tc-t9" data-off inert>
-              <img src="images/tesla-chaalai/300feet.webp" alt="The rickshaw flying above the 300 Feet expressway" width="1280" height="720" loading="lazy">
+              <video class="clip" poster="images/tesla-chaalai/300feet.webp" src="images/tesla-chaalai/300feet.mp4" aria-label="The rickshaw flying above the 300 Feet expressway" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 9: 300 Feet, the only level where the rickshaw can fly.</p>
             </div>
           </div>
@@ -1704,6 +1704,29 @@
     });
   });
 
+  // Gameplay clips: only the open tab plays, and only while it is on screen.
+  // With reduced motion or data saver on, the still poster and play controls show instead.
+  const clips = [...document.querySelectorAll('video.clip')];
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduceMotion || saveData || !('IntersectionObserver' in window)) {
+    clips.forEach(v => { v.controls = true; });
+  } else {
+    clips.forEach(v => {
+      const panel = v.closest('.tabpanel');
+      let seen = false, held = false;
+      const sync = () => {
+        if (seen && !held && !panel.hasAttribute('data-off')) v.play().catch(() => {});
+        else v.pause();
+      };
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(panel.parentElement);
+      new MutationObserver(() => {
+        if (!panel.hasAttribute('data-off')) { held = false; if (v.readyState) v.currentTime = 0; }
+        sync();
+      }).observe(panel, { attributes: true, attributeFilter: ['data-off'] });
+      v.addEventListener('click', () => { held = !held; sync(); }); // tap to pause or play
+    });
+  }
+
   // Window tabs (one independent tab set per card)
   document.querySelectorAll('.tabbar').forEach(bar => {
     const tabs = [...bar.querySelectorAll('[role="tab"]')];
@@ -1733,7 +1756,7 @@
     };
     const sync = () => {
       const run = visible && !paused && !stopped && !document.hidden;
-      if (run && !timer) timer = setInterval(step, 4500);
+      if (run && !timer) timer = setInterval(step, +bar.dataset.interval || 4500);
       else if (!run && timer) { clearInterval(timer); timer = null; }
     };
     const stopAuto = () => { stopped = true; sync(); };
