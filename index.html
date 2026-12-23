@@ -999,7 +999,7 @@
       <article class="project reveal">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>tesla_chaalai.py</span></div>
-          <div class="tabbar" role="tablist" aria-label="Tesla Chaalai levels" data-interval="6000" style="flex-wrap: wrap">
+          <div class="tabbar" role="tablist" aria-label="Tesla Chaalai levels and modes" data-interval="6000" style="flex-wrap: wrap">
             <button type="button" role="tab" id="tc-t1" aria-selected="true" aria-controls="tc-village">Village</button>
             <button type="button" role="tab" id="tc-t2" aria-selected="false" aria-controls="tc-bazaar" tabindex="-1">Bazaar</button>
             <button type="button" role="tab" id="tc-t3" aria-selected="false" aria-controls="tc-uttara" tabindex="-1">Uttara</button>
@@ -1009,6 +1009,8 @@
             <button type="button" role="tab" id="tc-t7" aria-selected="false" aria-controls="tc-brac" tabindex="-1">Badda</button>
             <button type="button" role="tab" id="tc-t8" aria-selected="false" aria-controls="tc-progoti" tabindex="-1">Progoti Soroni</button>
             <button type="button" role="tab" id="tc-t9" data-ms="8000" aria-selected="false" aria-controls="tc-300feet" tabindex="-1">300 Feet</button>
+            <button type="button" role="tab" id="tc-t10" data-ms="6000" aria-selected="false" aria-controls="tc-night" tabindex="-1">Night</button>
+            <button type="button" role="tab" id="tc-t11" data-ms="9800" aria-selected="false" aria-controls="tc-rain" tabindex="-1">Rain</button>
           </div>
           <div class="tabstack">
             <div class="shot tabpanel" id="tc-village" role="tabpanel" aria-labelledby="tc-t1">
@@ -1046,6 +1048,14 @@
             <div class="shot tabpanel" id="tc-300feet" role="tabpanel" aria-labelledby="tc-t9" data-off inert>
               <video class="clip" poster="images/tesla-chaalai/300feet.webp" src="images/tesla-chaalai/300feet.mp4" aria-label="The rickshaw driving under the July 36 Expressway sign, then flying above the road" width="960" height="540" muted loop playsinline preload="none"></video>
               <p class="roles-note"><span>★</span> Level 9: 300 Feet and the July 36 Expressway, the only level where the rickshaw can fly.</p>
+            </div>
+            <div class="shot tabpanel" id="tc-night" role="tabpanel" aria-labelledby="tc-t10" data-off inert>
+              <video class="clip" poster="images/tesla-chaalai/night.webp" src="images/tesla-chaalai/night.mp4" aria-label="The rickshaw driving through Gulshan as day turns to night, with street lights on" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Night mode: street lights and lit windows. Press N to switch between day and night.</p>
+            </div>
+            <div class="shot tabpanel" id="tc-rain" role="tabpanel" aria-labelledby="tc-t11" data-off inert>
+              <video class="clip" poster="images/tesla-chaalai/rain.webp" src="images/tesla-chaalai/rain.mp4" aria-label="The rickshaw driving in the rain on a village road, first by day and then at night" width="960" height="540" muted loop playsinline preload="none"></video>
+              <p class="roles-note"><span>★</span> Rain mode, by day and by night. Press M to start or stop the rain.</p>
             </div>
           </div>
         </div>
