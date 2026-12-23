@@ -515,8 +515,7 @@
     .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 60; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
 
     /* Neural network canvas behind the hero */
-    #net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .9;
-      mask-image: linear-gradient(180deg, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); }
+
 
     /* Hero entrance */
     .js .hero .enter { opacity: 0; transform: translateY(18px); animation: enter .8s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -751,11 +750,66 @@
     @media (max-width: 900px) { .paper { grid-template-columns: 1fr; } }
     /* ═══ Calm finish: colour only where it's needed, no glow ═══ */
     .hero::before { opacity: .22 !important; }
-    #net { filter: grayscale(1); opacity: .35 !important; }
     .photo-ring { background: rgba(255,255,255,0.12) !important; animation: none !important; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.75) !important; inset: -1px !important; }
     .btn-primary { background: rgb(var(--a1)) !important; box-shadow: none !important; }
     .btn-primary:hover { background: #2A6BD6 !important; box-shadow: none !important; }
     .logo .mark { box-shadow: none !important; }
+    /* Dhaka skyline behind the hero */
+    .hero { padding-bottom: clamp(150px, 13vw, 210px); }
+    .hero::before { background: radial-gradient(circle at 40% 40%, rgba(74,144,226,.32), transparent 58%); }
+    .hero::after { display: none; }
+    @media (min-width: 900px) { .hero { padding-top: 104px; } .photo-wrap { width: min(372px, 30vw); } }
+    .sky { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(200px, 23vw, 330px); z-index: -1; pointer-events: none; }
+    .sky .train { animation: strain 17s linear infinite; }
+    .sky .r1 { animation: srick 26s linear infinite; }
+    .sky .r2 { animation: srick 34s linear -15s infinite; }
+    .sky .car { animation: scar 15s linear -4s infinite; }
+    .sky .tw { animation: stw 5s ease-in-out infinite; }
+    .sky.still * { animation-play-state: paused; }
+    @keyframes strain { from { transform: translateX(-520px); } to { transform: translateX(1500px); } }
+    @keyframes srick { from { transform: translateX(-90px); } to { transform: translateX(1530px); } }
+    @keyframes scar { from { transform: translateX(1530px); } to { transform: translateX(-120px); } }
+    @keyframes stw { 50% { opacity: .25; } }
+    /* Bengali digit: blur demo */
+    .dz { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+    .dz-pic { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #efefef; }
+    .dz-pic img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s ease-out; }
+    .dz-pic .bz { opacity: 0; } .dz.on .bz { opacity: 1; }
+    .dz button { width: 100%; min-height: 44px; margin-top: .9rem; padding: .7rem .6rem; border: 0; border-radius: 999px; background: var(--grad); color: #fff; font: 600 .92rem/1 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: transform .15s ease-out; }
+    .dz button:active { transform: scale(.97); }
+    .dz-row { margin-bottom: 1.15rem; }
+    .dz-row div { display: flex; justify-content: space-between; align-items: baseline; font-size: .95rem; color: #DFE3EE; }
+    .dz-row b { font-size: 1.55rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .dz-row i { display: block; height: 12px; border-radius: 99px; background: rgba(255,255,255,.07); margin-top: .35rem; overflow: hidden; }
+    .dz-row i::after { content: ''; display: block; height: 100%; border-radius: 99px; background: var(--grad); transform-origin: left; transform: scaleX(var(--v)); transition: transform .7s cubic-bezier(.23,1,.32,1); }
+    .dz.on .fall i::after { background: #F0997B; }
+    .dz p { margin: 0; font-size: .85rem; color: var(--muted); }
+    #bd-all .digit-row { margin-bottom: 1rem; }
+    @media (max-width: 560px) { .dz { grid-template-columns: 1fr; } .dz-pic { max-width: 170px; margin: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sky *, .dz *, .dz-row i::after { animation: none; transition: none; }
+      .sky .train { transform: translateX(500px); } .sky .r1 { transform: translateX(420px); } .sky .r2 { transform: translateX(980px); } .sky .car { transform: translateX(760px); }
+    }
+    /* Project index: a quick way to each project below */
+    .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+    .pgrid a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); transition: transform .2s ease-out, border-color .2s ease; }
+    .pg-pic { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: #0D1222; }
+    .pg-pic > img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out; }
+    .pg-row { display: flex; gap: 8px; width: 100%; padding: 0 14px; }
+    .pg-row img { flex: 1; min-width: 0; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }
+    .pgrid b { display: block; padding: .85rem 1rem 0; font-size: 1.02rem; line-height: 1.3; }
+    .pgrid small { display: block; padding: .2rem 1rem 1rem; font-size: .86rem; color: var(--muted); }
+    @media (hover: hover) and (pointer: fine) { .pgrid a:hover { transform: translateY(-4px); border-color: var(--violet); } .pgrid a:hover .pg-pic > img { transform: scale(1.05); } }
+    @media (max-width: 720px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } .pgrid b { font-size: .92rem; padding: .65rem .75rem 0; } .pgrid small { font-size: .78rem; padding: .15rem .75rem .75rem; } .pg-row { gap: 5px; padding: 0 8px; } }
+    @media (prefers-reduced-motion: reduce) { .pgrid a, .pg-pic > img { transition: none; } }
+    article.project { scroll-margin-top: 90px; }
+    /* Readable menu over content, and shorter tabs centred in their window */
+    .nav.scrolled { background: rgba(20,21,25,.93) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .tabstack > .tabpanel { align-self: center; }
+    #dl-acc .acc { gap: 2.1rem; }
+    #dl-acc .acc li { font-size: .92rem; }
+    #dl-acc .acc b { height: 16px; }
+    @media (max-width: 560px) { #dl-acc .acc { gap: 1.2rem; } #dl-acc .acc li { font-size: .76rem; } }
   </style>
 </head>
 
@@ -785,7 +839,6 @@
 <main id="top">
   <!-- Hero -->
   <div class="hero">
-    <canvas id="net" aria-hidden="true"></canvas>
     <div class="container">
       <div>
         <p class="available enter e1"><i></i>Open to internships, entry-level roles and collaborations</p>
@@ -821,6 +874,8 @@
         </div>
       </div>
     </div>
+    <!-- Dhaka at dusk: Parliament House, Shaheed Minar, metro and rickshaws -->
+    <svg class="sky" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58a4e" stop-opacity="0"></stop><stop offset="1" stop-color="#e58a4e" stop-opacity=".34"></stop></linearGradient></defs><rect y="20" width="1440" height="260" fill="url(#dusk)"></rect><rect x="-10" y="99" width="38" height="180" fill="#232836"></rect><rect x="1" y="90" width="10" height="9" fill="#232836"></rect><path d="M16 99v-20" stroke="#232836" stroke-width="2"></path><rect x="37" y="170" width="62" height="109" fill="#232836"></rect><rect x="107" y="133" width="69" height="146" fill="#232836"></rect><path d="M155 133v-20" stroke="#232836" stroke-width="2"></path><rect x="182" y="126" width="70" height="153" fill="#232836"></rect><rect x="203" y="117" width="19" height="9" fill="#232836"></rect><rect x="259" y="113" width="80" height="166" fill="#232836"></rect><rect x="283" y="104" width="22" height="9" fill="#232836"></rect><rect x="351" y="132" width="69" height="147" fill="#232836"></rect><rect x="432" y="169" width="55" height="110" fill="#232836"></rect><rect x="490" y="158" width="51" height="121" fill="#232836"></rect><rect x="506" y="149" width="14" height="9" fill="#232836"></rect><rect x="550" y="104" width="71" height="175" fill="#232836"></rect><rect x="571" y="95" width="20" height="9" fill="#232836"></rect><rect x="629" y="159" width="61" height="120" fill="#232836"></rect><rect x="647" y="150" width="17" height="9" fill="#232836"></rect><rect x="693" y="168" width="54" height="111" fill="#232836"></rect><rect x="755" y="161" width="45" height="118" fill="#232836"></rect><rect x="768" y="152" width="12" height="9" fill="#232836"></rect><rect x="806" y="146" width="53" height="133" fill="#232836"></rect><path d="M844 146v-20" stroke="#232836" stroke-width="2"></path><rect x="871" y="106" width="59" height="173" fill="#232836"></rect><rect x="937" y="127" width="61" height="152" fill="#232836"></rect><rect x="1007" y="139" width="49" height="140" fill="#232836"></rect><rect x="1063" y="104" width="74" height="175" fill="#232836"></rect><rect x="1085" y="95" width="20" height="9" fill="#232836"></rect><rect x="1140" y="191" width="56" height="88" fill="#232836"></rect><rect x="1157" y="182" width="15" height="9" fill="#232836"></rect><rect x="1201" y="192" width="67" height="87" fill="#232836"></rect><rect x="1272" y="103" width="80" height="176" fill="#232836"></rect><rect x="1363" y="176" width="73" height="103" fill="#232836"></rect><rect x="1385" y="167" width="20" height="9" fill="#232836"></rect><path d="M1414 176v-20" stroke="#232836" stroke-width="2"></path><rect x="1439" y="135" width="38" height="144" fill="#232836"></rect><rect x="1450" y="126" width="10" height="9" fill="#232836"></rect><g transform="translate(560 96)" fill="#2a3040"><path d="M0 120V52h34V28h40V8h72v20h40v24h34v68z"></path><g fill="#141821"><path d="M8 104 24 66l16 38z"></path><circle cx="58" cy="64" r="15"></circle><path d="M92 112V48a18 18 0 0 1 36 0v64z"></path><circle cx="162" cy="64" r="15"></circle><path d="M180 104l16-38 16 38z"></path></g><g fill="#ffc46b" opacity=".55"><path d="M96 112V50a14 14 0 0 1 28 0v62z"></path></g></g><g transform="translate(1010 118)" stroke="#cfd5e2" stroke-width="4" fill="none" opacity=".8"><path d="M28 98V22q18-22 36 0v76M40 98V12M52 98V12M8 98V48h14v50M70 98V48h14v50"></path><circle cx="46" cy="42" r="15" fill="#d8392f" stroke="none"></circle></g><rect x="-10" y="242" width="69" height="37" fill="#171b26"></rect><path d="M38 242v-20" stroke="#171b26" stroke-width="2"></path><rect x="22" y="252" width="6" height="7" fill="#ffc46b" opacity="0.35"></rect><rect x="61" y="245" width="79" height="34" fill="#171b26"></rect><rect x="81" y="255" width="6" height="7" fill="#ffc46b" opacity="0.46"></rect><rect x="93" y="255" width="6" height="7" fill="#ffc46b" opacity="0.74"></rect><rect x="117" y="255" width="6" height="7" fill="#ffc46b" opacity="0.86"></rect><rect x="152" y="204" width="39" height="75" fill="#171b26"></rect><rect x="160" y="259" width="6" height="7" fill="#ffc46b" opacity="0.84"></rect><rect x="172" y="214" width="6" height="7" fill="#ffc46b" opacity="0.84"></rect><rect x="197" y="231" width="71" height="48" fill="#171b26"></rect><rect x="218" y="222" width="19" height="9" fill="#171b26"></rect><rect x="229" y="256" width="6" height="7" fill="#ffc46b" opacity="0.42"></rect><rect x="272" y="246" width="58" height="33" fill="#171b26"></rect><rect x="340" y="238" width="39" height="41" fill="#171b26"></rect><path d="M367 238v-20" stroke="#171b26" stroke-width="2"></path><rect x="348" y="263" width="6" height="7" fill="#ffc46b" opacity="0.71"></rect><rect x="360" y="248" width="6" height="7" fill="#ffc46b" opacity="0.80"></rect><rect x="388" y="254" width="82" height="25" fill="#171b26"></rect><rect x="420" y="264" width="6" height="7" fill="#ffc46b" opacity="0.39"></rect><rect x="432" y="264" width="6" height="7" fill="#ffc46b" opacity="0.68"></rect><rect x="444" y="264" width="6" height="7" fill="#ffc46b" opacity="0.46"></rect><rect x="456" y="264" width="6" height="7" fill="#ffc46b" opacity="0.90"></rect><rect x="479" y="232" width="73" height="47" fill="#171b26"></rect><path d="M530 232v-20" stroke="#171b26" stroke-width="2"></path><rect x="487" y="242" width="6" height="7" fill="#8fc0ff" opacity="0.89"></rect><rect x="499" y="257" width="6" height="7" fill="#ffc46b" opacity="0.68"></rect><rect x="511" y="242" width="6" height="7" fill="#ffc46b" opacity="0.71"></rect><rect x="523" y="257" width="6" height="7" fill="#ffc46b" opacity="0.52" class="tw"></rect><rect x="535" y="242" width="6" height="7" fill="#ffc46b" opacity="0.40"></rect><rect x="562" y="230" width="73" height="49" fill="#171b26"></rect><rect x="644" y="204" width="71" height="75" fill="#171b26"></rect><rect x="664" y="229" width="6" height="7" fill="#ffc46b" opacity="0.84"></rect><rect x="676" y="229" width="6" height="7" fill="#ffc46b" opacity="0.79"></rect><rect x="700" y="259" width="6" height="7" fill="#ffc46b" opacity="0.59"></rect><rect x="719" y="242" width="65" height="37" fill="#171b26"></rect><rect x="763" y="252" width="6" height="7" fill="#ffc46b" opacity="0.86" class="tw"></rect><rect x="775" y="252" width="6" height="7" fill="#ffc46b" opacity="0.36"></rect><rect x="795" y="243" width="45" height="36" fill="#171b26"></rect><rect x="803" y="253" width="6" height="7" fill="#ffc46b" opacity="0.69" class="tw"></rect><rect x="851" y="236" width="43" height="43" fill="#171b26"></rect><rect x="898" y="220" width="40" height="59" fill="#171b26"></rect><rect x="910" y="211" width="11" height="9" fill="#171b26"></rect><rect x="906" y="230" width="6" height="7" fill="#ffc46b" opacity="0.69"></rect><rect x="906" y="260" width="6" height="7" fill="#8fc0ff" opacity="0.38"></rect><rect x="948" y="202" width="42" height="77" fill="#171b26"></rect><rect x="968" y="242" width="6" height="7" fill="#ffc46b" opacity="0.44"></rect><rect x="980" y="227" width="6" height="7" fill="#ffc46b" opacity="0.49"></rect><rect x="995" y="254" width="47" height="25" fill="#171b26"></rect><rect x="1003" y="264" width="6" height="7" fill="#ffc46b" opacity="0.61"></rect><rect x="1015" y="264" width="6" height="7" fill="#ffc46b" opacity="0.40"></rect><rect x="1052" y="226" width="71" height="53" fill="#171b26"></rect><rect x="1096" y="251" width="6" height="7" fill="#ffc46b" opacity="0.75"></rect><rect x="1130" y="248" width="60" height="31" fill="#171b26"></rect><rect x="1148" y="239" width="17" height="9" fill="#171b26"></rect><path d="M1172 248v-20" stroke="#171b26" stroke-width="2"></path><rect x="1162" y="258" width="6" height="7" fill="#ffc46b" opacity="0.42" class="tw"></rect><rect x="1174" y="258" width="6" height="7" fill="#8fc0ff" opacity="0.83" class="tw"></rect><rect x="1200" y="232" width="52" height="47" fill="#171b26"></rect><rect x="1208" y="242" width="6" height="7" fill="#8fc0ff" opacity="0.46"></rect><rect x="1220" y="242" width="6" height="7" fill="#ffc46b" opacity="0.77"></rect><rect x="1220" y="257" width="6" height="7" fill="#8fc0ff" opacity="0.80"></rect><rect x="1232" y="257" width="6" height="7" fill="#ffc46b" opacity="0.83"></rect><rect x="1262" y="205" width="60" height="74" fill="#171b26"></rect><rect x="1270" y="260" width="6" height="7" fill="#ffc46b" opacity="0.53"></rect><rect x="1282" y="215" width="6" height="7" fill="#8fc0ff" opacity="0.71"></rect><rect x="1294" y="215" width="6" height="7" fill="#ffc46b" opacity="0.46" class="tw"></rect><rect x="1306" y="260" width="6" height="7" fill="#ffc46b" opacity="0.60"></rect><rect x="1330" y="225" width="72" height="54" fill="#171b26"></rect><rect x="1338" y="235" width="6" height="7" fill="#ffc46b" opacity="0.77"></rect><rect x="1338" y="250" width="6" height="7" fill="#ffc46b" opacity="0.65"></rect><rect x="1362" y="265" width="6" height="7" fill="#ffc46b" opacity="0.42"></rect><rect x="1406" y="252" width="45" height="27" fill="#171b26"></rect><rect x="1414" y="262" width="6" height="7" fill="#ffc46b" opacity="0.57"></rect><rect x="1426" y="262" width="6" height="7" fill="#8fc0ff" opacity="0.50"></rect><rect x="1438" y="262" width="6" height="7" fill="#ffc46b" opacity="0.59"></rect><g class="train"><g transform="translate(0 192)"><g transform="translate(0 0)"><rect width="108" height="25" rx="4" fill="#dfe4ec"></rect><path d="M0 17h108v3H0z" fill="#d8392f"></path><path d="M0 21h108v2H0z" fill="#1f8a56"></path><rect x="8" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="33" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="58" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="83" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect></g><g transform="translate(112 0)"><rect width="108" height="25" rx="4" fill="#dfe4ec"></rect><path d="M0 17h108v3H0z" fill="#d8392f"></path><path d="M0 21h108v2H0z" fill="#1f8a56"></path><rect x="8" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="33" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="58" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="83" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect></g><g transform="translate(224 0)"><rect width="108" height="25" rx="4" fill="#dfe4ec"></rect><path d="M0 17h108v3H0z" fill="#d8392f"></path><path d="M0 21h108v2H0z" fill="#1f8a56"></path><rect x="8" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="33" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="58" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="83" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect></g><g transform="translate(336 0)"><rect width="108" height="25" rx="4" fill="#dfe4ec"></rect><path d="M0 17h108v3H0z" fill="#d8392f"></path><path d="M0 21h108v2H0z" fill="#1f8a56"></path><rect x="8" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="33" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="58" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect><rect x="83" y="5" width="18" height="9" rx="1.5" fill="#ffe2a0"></rect></g></g></g><rect y="217" width="1440" height="12" fill="#5c6476"></rect><rect y="215" width="1440" height="3" fill="#7b8498"></rect><path d="M70 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M235 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M400 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M565 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M730 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M895 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M1060 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M1225 228h14l-3 44h-8z" fill="#4a5162"></path><path d="M1390 228h14l-3 44h-8z" fill="#4a5162"></path><rect y="272" width="1440" height="58" fill="#111318"></rect><rect y="272" width="1440" height="4" fill="#2a2f3b"></rect><path d="M140 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="151" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M151 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M345 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="356" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M356 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M550 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="561" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M561 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M755 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="766" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M766 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M960 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="971" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M971 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M1165 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="1176" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M1176 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M1370 296v-44h16" stroke="#5b6374" stroke-width="2.5" fill="none"></path><rect x="1381" y="251" width="12" height="3" fill="#ffd98a"></rect><path d="M1381 254h12l16 44h-44z" fill="#ffd98a" opacity=".07"></path><path d="M0 306h1440" stroke="#59606f" stroke-width="2" stroke-dasharray="26 22"></path><g class="car"><g transform="translate(0 280)"><path d="M0 16q0-7 9-7l9-9h24l11 9q11 0 11 8v4H0z" fill="#3f78c9"></path><path d="M19 8l5-6h15l7 6z" fill="#bcd6f5"></path><circle cx="14" cy="21" r="5" fill="#0a0b0e"></circle><circle cx="50" cy="21" r="5" fill="#0a0b0e"></circle></g></g><g class="r2"><g transform="translate(0 270) scale(.72)"><g><circle cx="13" cy="37" r="8" fill="#14161c" stroke="#c9ced9" stroke-width="2.4"></circle><circle cx="55" cy="38" r="7" fill="#14161c" stroke="#c9ced9" stroke-width="2.4"></circle><path d="M3 34V22q0-4 4-4h20v16z" fill="#f2b32c"></path><path d="M3 27h24v4H3z" fill="#d8392f"></path><path d="M27 34h17l4-12h4l3 14" fill="none" stroke="#d8392f" stroke-width="4" stroke-linejoin="round"></path><path d="M4 18V5M46 22 43 5" stroke="#8b93a5" stroke-width="2"></path><path d="M0 5q2-5 8-5h32q6 0 8 6H0z" fill="#e23f33"></path><path d="M0 6h48v2H0z" fill="#f2b32c"></path><circle cx="35" cy="13" r="4" fill="#8a5a3b"></circle><path d="M30 28v-8q5-4 9 0l2 8z" fill="#2f7fd6"></path><circle cx="54" cy="25" r="2.5" fill="#ffe9a8"></circle></g></g></g><g class="r1"><g transform="translate(0 278) scale(1.02)"><g><circle cx="13" cy="37" r="8" fill="#14161c" stroke="#c9ced9" stroke-width="2.4"></circle><circle cx="55" cy="38" r="7" fill="#14161c" stroke="#c9ced9" stroke-width="2.4"></circle><path d="M3 34V22q0-4 4-4h20v16z" fill="#f2b32c"></path><path d="M3 27h24v4H3z" fill="#d8392f"></path><path d="M27 34h17l4-12h4l3 14" fill="none" stroke="#d8392f" stroke-width="4" stroke-linejoin="round"></path><path d="M4 18V5M46 22 43 5" stroke="#8b93a5" stroke-width="2"></path><path d="M0 5q2-5 8-5h32q6 0 8 6H0z" fill="#e23f33"></path><path d="M0 6h48v2H0z" fill="#f2b32c"></path><circle cx="35" cy="13" r="4" fill="#8a5a3b"></circle><path d="M30 28v-8q5-4 9 0l2 8z" fill="#2f7fd6"></path><circle cx="54" cy="25" r="2.5" fill="#ffe9a8"></circle></g></g></g></svg>
   </div>
 
   <!-- Tech strip -->
@@ -996,7 +1051,16 @@
         <p>Things I've built while learning, each with its code or report on GitHub.</p>
       </div>
 
-      <article class="project reveal">
+      <nav class="pgrid reveal" aria-label="All projects">
+        <a href="#tesla-chaalai"><span class="pg-pic"><img src="images/tesla-chaalai/evening.webp" alt="" width="960" height="540" loading="lazy"></span><b>Tesla Chaalai</b><small>3D game set in Dhaka</small></a>
+        <a href="#bengali-digit"><span class="pg-pic"><span class="pg-row"><img src="images/bengali-digit/clean.png" alt="" width="96" height="96" loading="lazy"><img src="images/bengali-digit/noise.png" alt="" width="96" height="96" loading="lazy"><img src="images/bengali-digit/blur.png" alt="" width="96" height="96" loading="lazy"></span></span><b>Bengali Digit Recognition</b><small>Testing models on damaged digits</small></a>
+        <a href="#bridgenet"><span class="pg-pic"><svg viewBox="0 0 160 90" width="82%" aria-hidden="true"><g stroke="#4A90E2" stroke-width="1.5"><path d="M80 45 30 20M80 45 130 20M80 45 22 68M80 45l58 23M80 45v30"/></g><g fill="#142347" stroke="#6FA8EE" stroke-width="1.4"><rect x="62" y="36" width="36" height="18" rx="4"/><rect x="14" y="11" width="32" height="16" rx="4"/><rect x="114" y="11" width="32" height="16" rx="4"/><rect x="6" y="60" width="32" height="16" rx="4"/><rect x="122" y="60" width="32" height="16" rx="4"/><rect x="64" y="69" width="32" height="16" rx="4"/></g></svg></span><b>BridgeNet Campus</b><small>Network for six departments</small></a>
+        <a href="#smart-bin"><span class="pg-pic"><img src="images/waste-bin/circuit.webp" alt="" width="800" height="450" loading="lazy"></span><b>Smart Waste Segregator</b><small>A bin that sorts by itself</small></a>
+        <a href="#bashpo"><span class="pg-pic"><img src="images/bashpo/logo.webp" alt="" width="560" height="461" loading="lazy"></span><b>Bashpo Game Store</b><small>Buy, sell and publish games</small></a>
+        <a href="#delivery"><span class="pg-pic"><img src="images/delivery/roc.webp" alt="" width="945" height="741" loading="lazy"></span><b>Delivery Prediction</b><small>Five models compared</small></a>
+      </nav>
+
+      <article class="project reveal" id="tesla-chaalai">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>tesla_chaalai.py</span></div>
           <div class="tabbar" role="tablist" aria-label="Tesla Chaalai levels and modes" data-interval="6000" style="flex-wrap: wrap">
@@ -1087,7 +1151,7 @@
         </div>
       </article>
 
-      <article class="project flip reveal">
+      <article class="project flip reveal" id="bengali-digit">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>distortions.png</span></div>
           <div class="tabbar" role="tablist" aria-label="Bengali digit study views">
@@ -1097,6 +1161,20 @@
           </div>
           <div class="tabstack">
 <div class="digits tabpanel" id="bd-blur" role="tabpanel" aria-labelledby="bd-t1">
+            <div class="dz" id="blurDemo">
+              <div>
+                <div class="dz-pic"><img src="images/bengali-digit/clean.png" alt="A clean handwritten Bengali digit" width="96" height="96"><img class="bz" src="images/bengali-digit/blur.png" alt="" width="96" height="96"></div>
+                <button type="button">Blur this digit</button>
+              </div>
+              <div>
+                <div class="dz-row"><div><span>HOG+SVM</span><b>59%</b></div><i style="--v:0.59"></i></div>
+                <div class="dz-row fall"><div><span>Custom CNN</span><b>76%</b></div><i style="--v:0.76"></i></div>
+                <div class="dz-row"><div><span>MobileNetV2</span><b>85%</b></div><i style="--v:0.85"></i></div>
+                <p aria-live="polite">Accuracy on clean digits. Press the button to blur them.</p>
+              </div>
+            </div>
+          </div>
+          <div class="shot tabpanel" id="bd-all" role="tabpanel" aria-labelledby="bd-t2" data-off inert>
             <div class="digit-row">
               <figure><img src="images/bengali-digit/clean.png" alt="" width="96" height="96" loading="lazy"><figcaption>clean</figcaption></figure>
               <figure><img src="images/bengali-digit/noise.png" alt="" width="96" height="96" loading="lazy"><figcaption>noise</figcaption></figure>
@@ -1104,15 +1182,7 @@
               <figure><img src="images/bengali-digit/rotation.png" alt="" width="96" height="96" loading="lazy"><figcaption>rotate</figcaption></figure>
               <figure><img src="images/bengali-digit/contrast.png" alt="" width="96" height="96" loading="lazy"><figcaption>contrast</figcaption></figure>
             </div>
-            <p class="acc-title">Accuracy: clean → blurred</p>
-            <ul class="acc">
-              <li><span>HOG+SVM</span><b style="--c:59%;--d:44%"></b><em>59 → 44%</em></li>
-              <li><span>Custom CNN</span><b style="--c:76%;--d:13%"></b><em>76 → 13%</em></li>
-              <li><span>MobileNetV2</span><b style="--c:85%;--d:57%"></b><em>85 → 57%</em></li>
-            </ul>
-          </div>
-          <div class="shot tabpanel" id="bd-all" role="tabpanel" aria-labelledby="bd-t2" data-off inert>
-            <p class="acc-title" style="margin-top:0">Test accuracy under each distortion</p>
+            <p class="acc-title">Test accuracy under each distortion</p>
             <table class="dtable">
               <thead><tr><th></th><th>Clean</th><th>Noise</th><th>Blur</th><th>Rotate</th><th>Contrast</th></tr></thead>
               <tbody>
@@ -1155,7 +1225,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" id="bridgenet">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>bridgenet_campus.pkt</span></div>
           <div class="tabbar" role="tablist" aria-label="BridgeNet views">
@@ -1224,7 +1294,7 @@
         </div>
       </article>
 
-      <article class="project flip reveal">
+      <article class="project flip reveal" id="smart-bin">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>smart_bin.flow</span></div>
           <div class="tabbar" role="tablist" aria-label="Smart Waste Segregator views">
@@ -1303,7 +1373,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" id="bashpo">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>bashpo.store</span></div>
           <div class="tabbar" role="tablist" aria-label="Bashpo views">
@@ -1377,7 +1447,7 @@
         </div>
       </article>
 
-      <article class="project flip reveal">
+      <article class="project flip reveal" id="delivery">
         <div class="window spot">
           <div class="window-bar"><i></i><i></i><i></i><span>model_comparison.ipynb</span></div>
           <div class="tabbar" role="tablist" aria-label="Delivery prediction views">
@@ -1812,55 +1882,22 @@
     tilt.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
   }
 
-  // Neural network background: drifting nodes that link up near each other and the mouse
-  (() => {
-    const cv = document.getElementById('net'); const hero = cv.parentElement;
-    const ctx = cv.getContext('2d'); let w, h, dpr, nodes = [], mouse = { x: -9999, y: -9999 };
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, (w * h) / 14000));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.8 + 1.1, c: Math.random() < 0.5 ? A1 : A2
-      }));
-    };
-    const css = getComputedStyle(document.documentElement);
-    const A1 = css.getPropertyValue('--a1').trim(), A2 = css.getPropertyValue('--a2').trim();
-    const LINK = 150;
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-          if (d < LINK) { ctx.strokeStyle = `rgba(${css.getPropertyValue('--am').trim()},${0.3 * (1 - d / LINK)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        }
-        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (md < 180) { ctx.strokeStyle = `rgba(${A2},${0.45 * (1 - md / 180)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
-        ctx.fillStyle = `rgba(${a.c},0.85)`; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
-      }
-    };
-    const step = () => {
-      for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-      }
-      draw(); if (running) requestAnimationFrame(step);
-    };
-    let running = false;
-    resize(); draw();
-    window.addEventListener('resize', () => { resize(); draw(); });
-    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (!running) draw(); });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; if (!running) draw(); });
-    if (!reduceMotion) {
-      // only animate while the hero is on screen
-      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(step); }).observe(hero);
-    }
-  })();
+  // Pause the skyline while it is off screen
+  const sky = document.querySelector('.sky');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => sky.classList.toggle('still', !e.isIntersecting)).observe(sky);
+
+  // Bengali digit: blur the digit and show how each model's accuracy drops
+  const demo = document.getElementById('blurDemo'), ACC = [[59, 44], [76, 13], [85, 57]];
+  demo.querySelector('button').addEventListener('click', e => {
+    const on = demo.classList.toggle('on');
+    e.currentTarget.textContent = on ? 'Make it clear again' : 'Blur this digit';
+    demo.querySelectorAll('.dz-row').forEach((row, i) => {
+      const v = ACC[i][on ? 1 : 0];
+      row.querySelector('i').style.setProperty('--v', v / 100);
+      row.querySelector('b').textContent = v + '%';
+    });
+    demo.querySelector('p').textContent = on ? 'With blur, the custom CNN falls from 76% to 13%.' : 'Accuracy on clean digits. Press the button to blur them.';
+  });
 
   // Number the children of staggered lists, then hand them back to normal styles once shown
   document.querySelectorAll('[data-stagger]').forEach(list => {
