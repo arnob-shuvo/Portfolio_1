@@ -2044,6 +2044,8 @@
   '.xm-hop{animation:xm-hop .9s ease-in-out infinite}@keyframes xm-hop{50%{transform:translateY(-4px)}}'+
   '.xm-tree{position:absolute;left:12px;bottom:10px;width:104px}.xm-side{display:none}'+
   '@media (min-width:1340px){.xm-tree{display:none}.xm-side{display:block;position:fixed;z-index:30;left:8px;bottom:4px;width:clamp(92px,calc((100vw - 1160px)/2 - 20px),200px);pointer-events:none}}'+
+  '.xm-snd{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:99px;border:1px solid #4a4d58;background:#1c1d23;color:#ffd98a;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}.xm-snd:hover{border-color:#ffd98a}.xm-snd:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}.xm-snd .on,.xm-snd[aria-pressed=true] .off{display:none}.xm-snd[aria-pressed=true] .on{display:inline}'+
+  '@media (max-width:640px){.xm-snd{width:46px;height:46px;padding:0;justify-content:center;right:12px;bottom:12px}.xm-snd span{display:none}}'+
   '.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}'+
   '@media (prefers-reduced-motion:reduce){.xm-bulbs g,.xm-bb,.xm-santa,.xm-santa svg,.xm-hop{animation:none}.xm-santa{left:8%}}';
   d.head.appendChild(st);
@@ -2058,6 +2060,59 @@
   for(var i=0;i<n;i++){var x=i*120;s+='<path d="M'+x+' 2Q'+(x+60)+' 30 '+(x+120)+' 2" fill="none" stroke="#4a4d58" stroke-width="2"/>';
     [[20,10],[60,16],[100,10]].forEach(function(p,k){var c=col[(i*3+k)%4];s+='<g style="animation-delay:-'+((i*3+k)*.7%2.7).toFixed(1)+'s"><circle cx="'+(x+p[0])+'" cy="'+(p[1]+11)+'" r="13" fill="'+c+'" opacity=".2"/><path d="M'+(x+p[0])+' '+(p[1]+1)+'c6 5 6 15 0 19c-6-4-6-14 0-19z" fill="'+c+'"/><rect x="'+(x+p[0]-2.5)+'" y="'+(p[1]-3)+'" width="5" height="5" rx="1" fill="#5a5d69"/></g>';});}
   add(nav,'xm-bulbs','<svg width="'+n*120+'" height="44">'+s+'</svg>');
+  // Jingle Bells (James Pierpont, 1857) played on a small synthesised music box
+  function box(ac,out){
+    var verse='G4 E5 D5 C5|G4:3 G4:.5 G4:.5|G4 E5 D5 C5|A4:4|A4 F5 E5 D5|B4:4|G5 G5 F5 D5|E5:4|G4 E5 D5 C5|G4:4|G4 E5 D5 C5|A4:4|A4 F5 E5 D5|G5 G5 G5 G5|A5 G5 F5 D5|C5:2 G5:2',
+        half='E5 E5 E5:2|E5 E5 E5:2|E5 G5 C5:1.5 D5:.5|E5:4|F5 F5 F5:1.5 F5:.5|F5 E5 E5 E5:.5 E5:.5|',
+        tune=verse+'|'+half+'E5 D5 D5 E5|D5:2 G5:2|'+half+'G5 G5 F5 D5|C5:4',
+        chords='C C C F F G G C C C C F F G G C C C C C F C G G C C C C F C G C'.split(' '),
+        semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11},tri={C:[48,64,67],F:[53,65,69],G:[55,62,71]},beat=60/168,notes=[],t=0;
+    tune.split('|').forEach(function(b,i){
+      b.split(' ').forEach(function(n){var p=n.split(':'),l=+(p[1]||1);notes.push([t,12*(+p[0][1]+1)+semi[p[0][0]]+7,.2]);t+=l;});
+      var c=tri[chords[i]];[0,2].forEach(function(k){notes.push([i*4+k,c[0]+7,.1]);});[1,3].forEach(function(k){notes.push([i*4+k,c[1]+7,.035],[i*4+k,c[2]+7,.035]);});
+    });
+    notes.sort(function(a,b){return a[0]-b[0];});
+    // one shake of sleigh bells, reused for every jingle
+    var sr=ac.sampleRate,buf=ac.createBuffer(1,sr*.3|0,sr),a=buf.getChannelData(0),fr=[4310,5170,5930,6620,7480,8350,9240];
+    for(var i=0;i<a.length;i++){var s=0,x=i/sr;for(var k=0;k<fr.length;k++)s+=Math.sin(6.2832*fr[k]*x+k*1.7);a[i]=s/fr.length*Math.min(1,x*400)*(Math.exp(-x*22)+.5*(x>.045?Math.exp(-(x-.045)*26):0));}
+    return {notes:notes,beat:beat,len:(t+4)*beat,
+      ping:function(at,m,v){var f=440*Math.pow(2,(m-69)/12);[[1,1,1.3],[2,.22,.7],[4.02,.13,.22]].forEach(function(p){
+        var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*p[0];g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*p[1],at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+p[2]);
+        o.connect(g);g.connect(out);o.start(at);o.stop(at+p[2]+.02);});},
+      shake:function(at,v,side){var s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.playbackRate.value=.96+Math.random()*.08;g.gain.value=v;s.connect(g);
+        if(ac.createStereoPanner){var p=ac.createStereoPanner();p.pan.value=side;g.connect(p);p.connect(out);}else g.connect(out);s.start(at);}};
+  }
+  // sound button: turns the music on and off; it goes quiet again when the tab is hidden
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){(function(){
+    var ac,out,mb,on=false,timer,start,idx,next,santa=d.querySelector('.xm-santa'),b=d.createElement('button');
+    b.type='button';b.className='xm-snd';b.setAttribute('aria-label','Christmas music');b.setAttribute('aria-pressed','false');
+    b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg><span>Play music</span>';
+    d.body.appendChild(b);
+    function tick(){
+      var now=ac.currentTime,soon=now+.35;
+      while(start+mb.notes[idx][0]*mb.beat<soon){var n=mb.notes[idx],at=start+n[0]*mb.beat;if(at>now-.05)mb.ping(Math.max(at,now),n[1],n[2]);if(++idx===mb.notes.length){idx=0;start+=mb.len;}}
+      while(next<soon){ // the bells follow Santa across the screen
+        if(santa&&!still){var r=santa.getBoundingClientRect(),x=(r.left+r.width/2)/innerWidth;if(x>0&&x<1&&r.bottom>0&&r.top<innerHeight)mb.shake(Math.max(next,now),.2*Math.sin(Math.PI*x)+.03,x*1.4-.7);}
+        next+=mb.beat;}
+    }
+    function run(){start=ac.currentTime+.15;next=start;idx=0;clearInterval(timer);timer=setInterval(tick,100);tick();}
+    function set(v){
+      on=v;b.setAttribute('aria-pressed',v);b.lastChild.textContent=v?'Music on':'Play music';clearInterval(timer);
+      if(v){
+        // a fresh context each time, so nothing left over from the last play is heard
+        ac=new AC();out=ac.createGain();out.gain.value=.55;out.connect(ac.destination);mb=box(ac,out);ac.resume();run();
+      }else if(ac){var old=ac;out.gain.setTargetAtTime(0,old.currentTime,.06);setTimeout(function(){old.close();},400);ac=null;}
+    }
+    // browsers block sound until the visitor clicks, so start at once where allowed, otherwise on the first click or key press
+    var off=false;try{off=sessionStorage.getItem('xm-quiet')==='1';}catch(e){}
+    function unhook(){d.removeEventListener('click',first,true);d.removeEventListener('keydown',first,true);}
+    function first(e){if(b.contains(e.target)||(e.type==='keydown'&&/^(Escape|Tab|Shift|Control|Alt|Meta)$/.test(e.key)))return;unhook();if(!on)set(true);}
+    if(!off){d.addEventListener('click',first,true);d.addEventListener('keydown',first,true);
+      var probe=new AC();setTimeout(function(){var ok=probe.state==='running';probe.close();if(ok&&!on&&!d.hidden){unhook();set(true);}},400);}
+    b.addEventListener('click',function(){unhook();set(!on);try{sessionStorage.setItem('xm-quiet',on?'0':'1');}catch(e){}});
+    d.addEventListener('visibilitychange',function(){if(!on||!ac)return;if(d.hidden){clearInterval(timer);ac.suspend();}else{ac.resume();timer=setInterval(tick,100);}});
+  })();}
   // snow
   if(still)return;
   var c=d.createElement('canvas');c.className='xm-snow';c.setAttribute('aria-hidden','true');d.body.appendChild(c);
