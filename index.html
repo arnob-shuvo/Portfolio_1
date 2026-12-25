@@ -2151,6 +2151,9 @@ r.classList.add('xm-wait');setTimeout(function(){r.classList.remove('xm-wait');}
       [[9,16],[24,70],[14,88],[34,12],[70,9],[88,22],[79,72],[93,86],[62,92]].map(function(p,i){return '<span class="xm-spk" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(i*1.37%3.6).toFixed(2)+'s"></span>';}).join('')+
       '<span class="xm-art">'+art+'</span><span class="xm-tagw"><span class="xm-tag"><b>Merry Christmas</b><span>from Shuvo</span><em>Tap to open</em></span></span><canvas class="xm-dust"></canvas>';
     d.body.prepend(g);var root=d.documentElement;root.classList.remove('xm-wait');root.style.overflow='hidden';
+    // always unwrap at the very top, even after a refresh further down the page
+    var hs=history;try{hs.scrollRestoration='manual';}catch(e){}
+    function top(){scrollTo({top:0,left:0,behavior:'instant'});}top();addEventListener('load',top);
     // gold dust thrown up as the ribbon comes loose
     function dust(){
       var c=g.lastChild,x=c.getContext('2d'),r=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,P=[],t0=0,last=0,col=['#ffe9ac','#f3cd74','#fff8e2','#ff8d8d','#8fdcb0'];
@@ -2161,7 +2164,7 @@ r.classList.add('xm-wait');setTimeout(function(){r.classList.remove('xm-wait');}
           x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.min(1,(p.l-e)*2.5);x.fillStyle=p.c;x.beginPath();for(var k=0;k<8;k++){var q=k*.7854,m=k%2?p.s*.35:p.s*1.4;x.lineTo(Math.cos(q)*m,Math.sin(q)*m);}x.fill();x.restore();});
         if(e<2)requestAnimationFrame(go);})(0);
     }
-    function open(){if(g.classList.contains('open'))return;g.classList.add('open');root.style.overflow='';removeEventListener('wheel',open);removeEventListener('touchmove',open);if(!still)dust();
+    function open(){if(g.classList.contains('open'))return;top();removeEventListener('load',top);g.classList.add('open');root.style.overflow='';setTimeout(function(){try{hs.scrollRestoration='auto';}catch(e){}},1000);removeEventListener('wheel',open);removeEventListener('touchmove',open);if(!still)dust();
       try{sessionStorage.setItem('xm-open','1');}catch(e){}setTimeout(function(){g.remove();},still?50:2100);}
     g.addEventListener('click',open);addEventListener('wheel',open,{passive:true});addEventListener('touchmove',open,{passive:true});
   })();
