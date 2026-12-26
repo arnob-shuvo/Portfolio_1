@@ -824,6 +824,11 @@ html:not(.js) .penwrap>svg{display:none}
 .rings path.on{stroke-dashoffset:0}
 .rings path.u{stroke:var(--cyan)}
 @media(prefers-reduced-motion:reduce){.pen .nib{display:none}.rings path{transition:none}}
+
+/* Nothing may stick out to the right, or phones can drag the page sideways */
+body, .hero { overflow-x: clip; }
+@media (hover: none) { .glow { display: none; } }
+.contact-social { flex-wrap: wrap; }
 </style>
 <script>
 // Hold the page behind a plain dark screen until the Christmas gift wrap is ready (3 seconds at most)
