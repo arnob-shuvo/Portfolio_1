@@ -2224,9 +2224,8 @@ function draw(){
   nib.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.sin(cur/9)*4})`);
   [...rings.children].forEach((e,i)=>e.classList.toggle('on',still||p.y>=marks[i]));
 }
-// Ink never un-draws: the pen only moves on from the furthest point reached
-let best=0;
-const goal=()=>{if(H)best=Math.max(best,Math.min(1,(innerHeight*.58-wrap.getBoundingClientRect().top)/H));return best*H};
+// The pen follows the scroll both ways: down draws, up erases
+const goal=()=>Math.max(0,Math.min(H,innerHeight*.58-wrap.getBoundingClientRect().top));
 function tick(){const g=goal();cur+=(g-cur)*.14;if(Math.abs(g-cur)<.4){cur=g;raf=0}else raf=requestAnimationFrame(tick);draw()}
 const go=()=>{if(!still&&!raf)raf=requestAnimationFrame(tick)};
 addEventListener('scroll',go,{passive:true});
