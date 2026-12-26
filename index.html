@@ -805,7 +805,10 @@
     @media (prefers-reduced-motion: reduce) { .pg-pic, .pg-pic .mv, .pg-go { transition: none; } }
     article.project { scroll-margin-top: 90px; }
     /* Readable menu over content, and shorter tabs centred in their window */
-    .nav.scrolled { background: rgba(20,21,25,.93) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .nav.scrolled { background: rgba(20,21,25,.28) !important; backdrop-filter: blur(22px) saturate(1.9) brightness(.58); -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(.58); border-bottom-color: transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.10); }
+    @media (min-width: 761px) { .nav.scrolled .nav-links a { color: rgba(255,255,255,.86); } .nav.scrolled .nav-links a:hover, .nav.scrolled .nav-links a.active { color: #fff; } }
+    @media (max-width: 760px) { .nav-right.open { background: rgba(20,21,25,.97); } .nav-right.open .nav-links a:not(.active) { color: rgba(255,255,255,.8); } }
+    @media (prefers-reduced-transparency: reduce) { .nav.scrolled { background: rgba(20,21,25,.96) !important; } }
     .tabstack > .tabpanel { align-self: center; }
     #dl-acc .acc { gap: 2.1rem; }
     #dl-acc .acc li { font-size: .92rem; }
