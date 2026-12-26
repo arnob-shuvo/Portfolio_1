@@ -850,6 +850,12 @@ body, .hero { overflow-x: clip; }
 .letter-open:hover { text-decoration: underline; }
 @media (max-width: 560px) { .letter { flex-direction: column; align-items: stretch; } .letter-pic { width: 100%; } .letter-pic img { aspect-ratio: 4 / 3; object-position: 50% 24%; } }
 @media (prefers-reduced-motion: reduce) { .letter-pic img { transition: none; } }
+
+/* Education: graduation caps are tossed up when the pen reaches BRAC University */
+#education .sec-head{position:relative;z-index:3}
+.notes.caps span{animation:cap-toss var(--t) var(--w) both}
+.notes.caps svg{width:var(--s);height:var(--s);fill:initial;stroke:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+@keyframes cap-toss{0%{opacity:0;transform:translate(0,6px) scale(.5) rotate(0);animation-timing-function:cubic-bezier(.15,.7,.4,1)}12%{opacity:1}48%{opacity:1;transform:translate(calc(var(--d)*.55),var(--h)) scale(1) rotate(var(--r));animation-timing-function:cubic-bezier(.6,0,.85,.5)}85%{opacity:1}100%{opacity:0;transform:translate(var(--d),4px) scale(.9) rotate(calc(var(--r)*1.9))}}
 </style>
 <script>
 // Hold the page behind a plain dark screen until the Christmas gift wrap is ready (3 seconds at most)
@@ -2276,11 +2282,22 @@ function star(){
   box.innerHTML=`<span style="--x:${[14,36,2,26,44][i]}px;--c:${['#E8C872','#F3DFA6'][i%2]};--s:${[15,11,12,16,10][i]}px;--t:2.8s;--w:0s;--d:${[8,-6,6,12,-10][i]}px;--r:${[-14,12,18,-10,14][i]}deg"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>`;
   wrap.appendChild(box);setTimeout(()=>box.remove(),3000);
 }
+// Graduation caps are tossed up once each time the pen reaches BRAC University
+const capLi=[...wrap.querySelectorAll('.timeline>li')].findIndex(li=>/BRAC University/.test(li.textContent));
+let tossed=false;
+function toss(){
+  const cap='<svg viewBox="0 0 32 32"><path d="M8 15v7c4 4 12 4 16 0v-7l-8 4z" fill="#2557B0"/><path d="M16 6 1 13l15 7 15-7z" fill="#4C8DF0"/><path d="M16 6 1 13l2.200 1L16 8l12.800 6 2.200-1z" fill="#8CB8F8"/><path d="M16 13l11 3v7" fill="none" stroke="#E8C872" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="24.500" r="2" fill="#E8C872"/></svg>',
+   box=document.createElement('div'),li=wrap.querySelectorAll('.timeline>li')[capLi];
+  box.className='notes caps';box.setAttribute('aria-hidden','true');box.style.top=li.offsetTop+'px';
+  box.innerHTML=[[4,30,-96,46,-28,0],[12,24,-122,96,34,.12],[0,22,-74,-8,-40,.22],[16,26,-88,150,48,.3]].map(([x,s,h,d,r,w])=>`<span style="--x:${x}px;--s:${s}px;--h:${h}px;--d:${d}px;--r:${r}deg;--t:2.1s;--w:${w}s">${cap}</span>`).join('');
+  wrap.appendChild(box);setTimeout(()=>box.remove(),3000);
+}
 function draw(){
   const y=still?H:Math.max(0,Math.min(H,cur)),p={x:xAt(y),y};
   line.setAttribute('d',y>0?inkTo(y):'');
   nib.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.sin(cur/9)*4})`);
   [...rings.children].forEach((e,i)=>e.classList.toggle('on',still||p.y>=marks[i]));
+  if(!still&&capLi>=0){const on=p.y>=marks[capLi*2];if(on&&!tossed)toss();tossed=on}
   if(!still&&musicLi>=0){const on=p.y>=marks[musicLi*2];if(on&&!sung)sing();sung=on}
   if(!still&&starLi>=0){const on=p.y>=marks[starLi*2];if(on&&!starTimer){star();starTimer=setInterval(star,600)}else if(!on&&starTimer){clearInterval(starTimer);starTimer=0}}
 }
