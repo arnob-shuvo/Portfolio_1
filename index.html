@@ -2199,14 +2199,14 @@ r.classList.add('xm-wait');setTimeout(function(){r.classList.remove('xm-wait');}
 const wrap=document.querySelector('.penwrap'),line=wrap.querySelector('.line'),guide=wrap.querySelector('.guide'),
  rings=wrap.querySelector('.rings'),nib=wrap.querySelector('.nib'),
  still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let H=0,len=0,table=[],marks=[],cur=0,raf=0;
+let H=0,marks=[],cur=0,raf=0;
+const xAt=y=>22+Math.sin(y/31)*3.2+Math.sin(y/13+1)*1.1;
+// The path is only ever built down to y, so no ink can exist below the pen in any browser
+const inkTo=y=>{let d='M'+xAt(0).toFixed(1)+' 0';for(let k=6;k<y;k+=6)d+='L'+xAt(k).toFixed(1)+' '+k;return d+'L'+xAt(y).toFixed(1)+' '+y.toFixed(1)};
 // Build a slightly wavy hand-drawn line, plus a loop and an underline for each entry
 function build(){
   H=wrap.clientHeight;
-  const xAt=y=>22+Math.sin(y/31)*3.2+Math.sin(y/13+1)*1.1;
-  let d='M'+xAt(0)+' 0';for(let y=6;y<=H;y+=6)d+='L'+xAt(y).toFixed(1)+' '+y;
-  line.setAttribute('d',d);guide.setAttribute('d',d);
-  len=line.getTotalLength();line.style.strokeDasharray=len;
+  guide.setAttribute('d',inkTo(H));
   // offset sizes ignore the reveal animation's movement, so marks land in the right place
   const out=[];marks=[];
   wrap.querySelectorAll('.timeline>li').forEach(li=>{
@@ -2219,8 +2219,8 @@ function build(){
   rings.innerHTML=out.join('');draw();
 }
 function draw(){
-  const L=still?len:Math.max(0,Math.min(len,cur/H*len)),p=line.getPointAtLength(L);
-  line.style.strokeDashoffset=len-L;
+  const y=still?H:Math.max(0,Math.min(H,cur)),p={x:xAt(y),y};
+  line.setAttribute('d',y>0?inkTo(y):'');
   nib.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.sin(cur/9)*4})`);
   [...rings.children].forEach((e,i)=>e.classList.toggle('on',still||p.y>=marks[i]));
 }
